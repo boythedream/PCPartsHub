@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Category {
+  CPU
+  GPU
+  RAM
+  SSD
+  HDD
+  Motherboard
+  PSU
+  Case
+  Cooling
+  Other
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  name        String
+  category    Category
+  brand       String
+  price       Float
+  quantity    Int      @default(0)
+  description String   @default("")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([category])
+  @@index([createdAt])
+}
